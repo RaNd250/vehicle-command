@@ -231,6 +231,10 @@ func ExtractCommandAction(ctx context.Context, command string, params RequestPar
 		return func(v *vehicle.Vehicle) error { return v.ChargeStart(ctx) }, nil
 	case "charge_stop":
 		return func(v *vehicle.Vehicle) error { return v.ChargeStop(ctx) }, nil
+	case "manual_precondition_start":
+		return func(v *vehicle.Vehicle) error { return v.ManualBatteryPreconditioningStart(ctx) }, nil
+	case "manual_precondition_stop":
+		return func(v *vehicle.Vehicle) error { return v.ManualBatteryPreconditioningStop(ctx) }, nil
 	case "set_charging_amps":
 		amps, err := params.getNumber("charging_amps", true)
 		if err != nil {

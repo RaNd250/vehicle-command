@@ -143,6 +143,42 @@ func (v *Vehicle) ChargeStop(ctx context.Context) error {
 		})
 }
 
+// ManualBatteryPreconditioningStart starts manual battery preconditioning
+// for fast charging without navigating to a Supercharger (Tesla firmware
+// 2026.44.3.1). The vehicle may reject the request with a
+// START_MANUAL_PRECON_* reason (low state of charge, DC charger connected,
+// active Supercharger navigation, or unsupported vehicle).
+func (v *Vehicle) ManualBatteryPreconditioningStart(ctx context.Context) error {
+	return v.executeCarServerAction(ctx,
+		&carserver.Action_VehicleAction{
+			VehicleAction: &carserver.VehicleAction{
+				VehicleActionMsg: &carserver.VehicleAction_ManualPreconditioningAction{
+					ManualPreconditioningAction: &carserver.ManualPreconditioningAction{
+						ManualPreconditioningAction: &carserver.ManualPreconditioningAction_Start{
+							Start: &carserver.Void{},
+						},
+					},
+				},
+			},
+		})
+}
+
+// ManualBatteryPreconditioningStop stops manual battery preconditioning.
+func (v *Vehicle) ManualBatteryPreconditioningStop(ctx context.Context) error {
+	return v.executeCarServerAction(ctx,
+		&carserver.Action_VehicleAction{
+			VehicleAction: &carserver.VehicleAction{
+				VehicleActionMsg: &carserver.VehicleAction_ManualPreconditioningAction{
+					ManualPreconditioningAction: &carserver.ManualPreconditioningAction{
+						ManualPreconditioningAction: &carserver.ManualPreconditioningAction_Stop{
+							Stop: &carserver.Void{},
+						},
+					},
+				},
+			},
+		})
+}
+
 func (v *Vehicle) ChargeMaxRange(ctx context.Context) error {
 	return v.executeCarServerAction(ctx,
 		&carserver.Action_VehicleAction{

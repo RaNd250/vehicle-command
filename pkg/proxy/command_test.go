@@ -48,3 +48,16 @@ func TestExtractCommandAction(t *testing.T) {
 		}
 	}
 }
+
+func TestExtractCommandActionManualPreconditioning(t *testing.T) {
+	ctx := context.Background()
+	for _, command := range []string{"manual_precondition_start", "manual_precondition_stop"} {
+		action, err := proxy.ExtractCommandAction(ctx, command, nil)
+		if err != nil {
+			t.Errorf("ExtractCommandAction(%q) error = %v, want nil", command, err)
+		}
+		if action == nil {
+			t.Errorf("ExtractCommandAction(%q) action = nil, want non-nil", command)
+		}
+	}
+}

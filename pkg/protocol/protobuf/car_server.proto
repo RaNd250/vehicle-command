@@ -82,6 +82,11 @@ message VehicleAction {
         ParentalControlsSetSpeedLimitAction parentalControlsSetSpeedLimitAction = 113;
         SetLowPowerModeAction setLowPowerModeAction = 130;
         SetKeepAccessoryPowerModeAction setKeepAccessoryPowerModeAction = 138;
+        // Field number and shape taken from Teslemetry/tesla-protocol 6.3.2
+        // (proto/command/car_server.proto @ 073fccaf, 2026-11-28), where the
+        // field is marked "TESLEMETRY-EXT UNCONFIRMED: not yet confirmed on
+        // a live vehicle". Tesla does not publish this action upstream.
+        ManualPreconditioningAction manualPreconditioningAction = 731429;
     }
 }
 
@@ -551,4 +556,16 @@ message SetLowPowerModeAction {
 
 message SetKeepAccessoryPowerModeAction {
     bool keep_accessory_power_mode = 1;
+}
+
+// Starts or stops manual battery preconditioning for fast charging
+// (Tesla firmware 2026.44.3.1). Message shape and field numbers sourced
+// from Teslemetry/tesla-protocol 6.3.2 proto/command/car_server.proto @
+// 073fccaf (2026-11-28), marked "UNCONFIRMED: not yet confirmed on a
+// live vehicle" there. Not part of Tesla's published protobufs.
+message ManualPreconditioningAction {
+    oneof manual_preconditioning_action {
+        Void start = 1;
+        Void stop = 2;
+    }
 }
